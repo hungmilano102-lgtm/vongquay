@@ -2,72 +2,114 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vòng quay may mắn</title>
-<meta name="claude:search" content="Vòng quay may mắn chạy trên điện thoại. Người dùng tự nhập danh sách phần thưởng rồi bấm quay để chọn ngẫu nhiên. Lucky wheel, prize spinner.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fdf1ec;--ink:#3b0d16;--box:#fff;--red:#b3122f;--gold:#f2b632}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#22070d;--ink:#fdebd8;--box:#35101a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#22070d;--ink:#fdebd8;--box:#35101a;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:420px;margin:0 auto;padding:20px 16px 32px;text-align:center}
-h1{margin:0 0 16px;font-size:28px;font-weight:800}
-.wheel{position:relative;width:100%;aspect-ratio:1}
-canvas{width:100%;height:100%;display:block;border-radius:50%;border:8px solid var(--gold);transition:transform 5s cubic-bezier(.12,.7,.1,1)}
-.pin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:1;border-left:16px solid transparent;border-right:16px solid transparent;border-top:34px solid var(--ink)}
-button{font:inherit;font-weight:700;border:0;border-radius:12px;cursor:pointer;min-height:48px}
-button:disabled{opacity:.5}
-#spin{width:100%;margin:18px 0 10px;background:var(--red);color:#fff;font-size:22px;min-height:58px}
-#result{min-height:64px;font-size:24px;font-weight:800;overflow-wrap:anywhere}
-#remove{background:none;color:var(--ink);text-decoration:underline}
-label{display:block;text-align:left;font-weight:700;margin:12px 0 6px}
-textarea{width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--gold);background:var(--box);color:var(--ink);resize:vertical}
+body{margin:0;min-height:100vh;color:#ffe9bd;font:16px/1.5 system-ui,sans-serif;background:radial-gradient(circle at 50% 35%,#a81c2c,#4a0716 55%,#220410) #220410;overflow-x:hidden}
+main{position:relative;max-width:420px;margin:0 auto;padding:6px 14px 24px;text-align:center}
+.crown{font-size:34px;line-height:1.1}
+h1{margin:0;font-size:clamp(27px,8.4vw,35px);font-weight:900;white-space:nowrap;background:linear-gradient(#fff6c8,#ffc23c 60%,#e8901a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #5a0a10)}
+.ribbon{display:inline-block;padding:3px 30px;background:linear-gradient(#d91f31,#930b1d);border-block:2px solid #f2b632;font-weight:700;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.stage{position:relative;width:92%;margin:16px auto 0;aspect-ratio:1;z-index:1}
+.rim{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#ffe98a,#d98a0b 40%,#ffd45a 70%,#a85f00);box-shadow:0 0 28px #ffae2a99}
+.rim i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fffbe0;box-shadow:0 0 8px 3px #ffd96a}
+canvas{position:absolute;inset:6%;width:88%;height:88%;border-radius:50%;transition:transform 5s cubic-bezier(.12,.7,.1,1)}
+.pin{position:absolute;top:-10px;left:50%;margin-left:-22px;width:44px;height:52px;background:linear-gradient(#ffe98a,#d98a0b);clip-path:polygon(0 0,100% 0,50% 100%)}
+.pin:after{content:"";position:absolute;top:7px;left:13px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#b00018)}
+.hub{position:absolute;top:50%;left:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#e8402f,#a80d1e);border:6px solid #ffc93c;display:grid;place-items:center;font-size:28px;box-shadow:0 3px 10px #0008}
+.base{width:86%;height:44px;margin:-18px auto 0;border-radius:50%;background:linear-gradient(#d3202f,#6d0614);border-bottom:5px solid #f2b632;box-shadow:0 8px 18px #000a}
+.gift{position:absolute;font-size:62px;top:400px}
+#spin{display:block;width:74%;margin:12px auto;min-height:60px;border-radius:32px;border:3px solid #ffc94d;background:linear-gradient(#f2414b,#a50a1c);color:#ffe9bd;font:800 27px system-ui,sans-serif;box-shadow:0 0 18px #ff9d2a88,0 6px 0 #5c0510;cursor:pointer}
+#spin:disabled{opacity:.6}
+#result{min-height:32px;font-size:22px;font-weight:800;color:#ffd45a;overflow-wrap:anywhere}
+#remove{background:none;border:0;color:#ffe9bd;text-decoration:underline;font:inherit}
+.panel{margin-top:8px;padding:10px;border:2px solid #c9872a;border-radius:16px;background:#4a0716cc;text-align:left}
+label{display:block;text-align:center;font-weight:800;margin-bottom:8px;font-size:15px}
+label small{font-weight:400;font-size:13px}
+.rows{display:flex;gap:8px;padding:8px 12px;border:1px solid #8a3a2c;border-radius:10px;background:#2a0410}
+#icons,textarea{font:16px/28px system-ui,sans-serif;white-space:pre}
+textarea{flex:1;min-width:0;border:0;padding:0;background:none;color:#fff;resize:none;overflow-y:hidden;overflow-x:auto}
+.rim i{animation:blink .8s infinite alternate}.rim i:nth-child(even){animation-delay:-.8s}
+@keyframes blink{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+body:before{content:"";position:fixed;left:50%;top:35%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#ffcf5a14 0 8deg,#0000 8deg 20deg);animation:turn 60s linear infinite;pointer-events:none}
+@keyframes turn{to{transform:rotate(360deg)}}
+.fx{position:fixed;pointer-events:none;z-index:9}
+.star{position:fixed;pointer-events:none;color:#ffe58a;text-shadow:0 0 8px #ffc12e;animation:blink 1.4s infinite alternate}
+.gift{animation:float 2.4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-12px) rotate(6deg)}}
+.crown{animation:float 2s ease-in-out infinite alternate}
+.rim{animation:glow 1.5s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 55px 8px #ffbf3acc}}
+#spin{position:relative;overflow:hidden}
+#spin:not(:disabled){animation:pulse 1.2s infinite alternate}
+@keyframes pulse{to{transform:scale(1.05);box-shadow:0 0 34px #ffc23cee,0 6px 0 #5c0510}}
+#spin:after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#fff6;transform:skewX(-20deg);animation:shine 2.5s infinite}
+@keyframes shine{60%,100%{left:120%}}
+#result.win{animation:pop .7s;font-size:28px;text-shadow:0 0 14px #ffb300}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){body:before,.rim,.rim i,.gift,.crown,.star,#spin,#spin:after{animation:none!important}}
 </style>
 </head>
 <body>
 <main>
+<div class="crown">👑</div>
 <h1>Vòng quay may mắn</h1>
-<div class="wheel"><div class="pin"></div><canvas id="c" width="800" height="800" aria-label="Vòng quay"></canvas></div>
-<button id="spin">Quay</button>
+<div class="ribbon">Quay ngay – Nhận quà liền tay!</div>
+<div class="gift" style="left:-12px">🎁</div><div class="gift" style="right:-12px">🎁</div>
+<div class="stage">
+<div class="rim" id="rim"></div>
+<canvas id="c" width="800" height="800"></canvas>
+<div class="pin"></div><div class="hub">🎁</div>
+</div>
+<div class="base"></div>
+<button id="spin">▶ Quay</button>
 <div id="result" aria-live="polite"></div>
-<button id="remove" hidden>Xóa phần thưởng này khỏi vòng quay</button>
-<label for="list">Phần thưởng (mỗi dòng một phần thưởng)</label>
-<textarea id="list" rows="8"></textarea>
+<button id="remove" hidden>Xóa phần thưởng này</button>
+<div class="panel">
+<label for="list">✨🎁 Phần thưởng <small>(mỗi dòng một phần thưởng)</small></label>
+<div class="rows"><div id="icons"></div><textarea id="list" wrap="off"></textarea></div>
+</div>
 </main>
 <script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),list=$('list'),btn=$('spin'),out=$('result'),rm=$('remove');
 let rot=0,won=-1,busy=false;
 list.value='Giải nhất\nGiải nhì\nGiải ba\nChúc may mắn lần sau\nGiải khuyến khích\nThêm một lượt';
 try{const s=localStorage.getItem('prizes');if(s!==null)list.value=s}catch(e){}
+for(let i=0;i<24;i++){const d=document.createElement('i'),a=i*Math.PI/12;d.style.left=50+47*Math.sin(a)+'%';d.style.top=50-47*Math.cos(a)+'%';$('rim').append(d)}
 const items=()=>list.value.split('\n').map(s=>s.trim()).filter(Boolean);
+const icon=t=>{t=t.toLowerCase();return t.includes('nhất')?'👑':t.includes('nhì')?'🥈':/giải ba/.test(t)?'🥉':t.includes('may mắn')?'🍀':t.includes('lượt')?'🔄':'🎁'};
 function draw(){
-  const a=items(),n=a.length,step=2*Math.PI/(n||1),col=['#b3122f','#f2b632','#0f6e62','#fbe3c2'];
+  const a=items(),n=a.length,step=2*Math.PI/(n||1),col=['#c3122b','#fbbc1c','#0d7563','#fdeccb','#c3122b','#fbbc1c'];
   g.clearRect(0,0,800,800);
-  if(!n){g.fillStyle='#fbe3c2';g.fillRect(0,0,800,800)}
   a.forEach((t,i)=>{
-    let k=i%4;if(i===n-1&&k===0&&n>1)k=2;
-    const s=i*step-Math.PI/2;
+    let k=i%6;if(i===n-1&&n>1&&col[k]===col[0])k=2;
+    const s=i*step-Math.PI/2,mid=(i+.5)*step;
     g.beginPath();g.moveTo(400,400);g.arc(400,400,400,s,s+step);g.fillStyle=col[k];g.fill();
-    g.save();g.translate(400,400);g.rotate(s+step/2);
-    g.fillStyle=k%2?'#3b0d16':'#fff';
-    const size=Math.max(14,Math.min(36,step*220));
-    g.font='700 '+size+'px system-ui,sans-serif';g.textAlign='right';g.textBaseline='middle';
-    let x=t;while(x.length>1&&g.measureText(x).width>270)x=x.slice(0,-1);
-    g.fillText(x===t?t:x+'…',370,0);g.restore();
+    g.strokeStyle='#ffd45a';g.lineWidth=4;g.stroke();
+    g.save();g.translate(400+255*Math.sin(mid),400-255*Math.cos(mid));
+    g.rotate(n===6?[5,0,-10,20,90,-25][i]*Math.PI/180:(mid>Math.PI/2&&mid<Math.PI*1.5?mid+Math.PI:mid));
+    const f=n>10?24:n>7?30:38,max=n>7?170:220;
+    g.textAlign='center';g.textBaseline='middle';
+    g.font=f*1.5+'px system-ui';g.fillStyle='#000';g.fillText(icon(t),0,-f*1.2);
+    g.font='800 '+f+'px system-ui,sans-serif';g.fillStyle=k%2?'#4a0d12':'#fff';
+    const lines=[''];t.split(' ').forEach(w=>{const l=lines.length-1,x=(lines[l]+' '+w).trim();if(g.measureText(x).width>max&&lines[l]&&l<1)lines.push(w);else lines[l]=x});
+    lines.forEach((l,j)=>g.fillText(l,0,f*(.3+j*1.1),max));
+    g.restore();
   });
-  g.beginPath();g.arc(400,400,55,0,7);g.fillStyle='#3b0d16';g.fill();
+  const rows=list.value.split('\n');
+  $('icons').textContent=rows.map(r=>r.trim()?icon(r):' ').join('\n');
+  list.style.height=rows.length*28+'px';
   btn.disabled=busy||n<2;
-  if(!busy&&n<2)out.textContent='Nhập ít nhất 2 phần thưởng để quay.';
 }
 function rand(){const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]/4294967296}
 btn.onclick=()=>{
   const a=items(),n=a.length;if(n<2||busy)return;
   busy=true;btn.disabled=list.disabled=true;rm.hidden=true;out.textContent='Đang quay…';
+  scrollTo({top:0,behavior:'smooth'});
   won=Math.floor(rand()*n);
   const target=360-(won+.15+.7*rand())*360/n;
-  rot+=360*6+((target-rot%360)+360)%360;
+  rot+=2160+((target-rot%360)+360)%360;
   c.style.transform='rotate('+rot+'deg)';
   setTimeout(()=>{busy=false;btn.disabled=list.disabled=false;out.textContent='🎉 '+a[won];rm.hidden=false},5100);
 };
@@ -75,6 +117,36 @@ function changed(){try{localStorage.setItem('prizes',list.value)}catch(e){}rm.hi
 list.oninput=changed;
 rm.onclick=()=>{const a=items();a.splice(won,1);list.value=a.join('\n');changed()};
 draw();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function add(cls,text,x,y){const e=document.createElement('span');e.className=cls;e.textContent=text;e.style.left=x+'px';e.style.top=y+'px';e.setAttribute('aria-hidden','true');document.body.append(e);return e}
+for(let i=0;i<22;i++){const e=add('star','✦',Math.random()*(innerWidth-16),Math.random()*innerHeight);e.style.fontSize=8+Math.random()*14+'px';e.style.animationDelay=-Math.random()*3+'s'}
+function fly(x,y,dx,dy,text,color,ms){const e=add('fx',text,x,y);e.style.color=color;e.style.fontSize=12+Math.random()*16+'px';
+e.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:ms,easing:'cubic-bezier(.2,.6,.6,1)'}).onfinish=()=>e.remove()}
+const colors=['#ffd23f','#ff4d5e','#39d9a0','#fff','#ff9d2a'];
+const pick=a=>a[Math.random()*a.length|0];
+if(!calm)setInterval(()=>{if(!document.hidden)fly(Math.random()*(innerWidth-30),-20,Math.random()*60-30,innerHeight*.9,pick(['▮','●','✦','🪙']),pick(colors),4000)},350);
+function firework(){if(calm)return;for(let k=0;k<3;k++)setTimeout(()=>{const x=innerWidth*(.2+Math.random()*.6),y=innerHeight*(.2+Math.random()*.4);
+for(let i=0;i<36;i++){const a=Math.random()*7,r=50+Math.random()*130;fly(x,y,Math.cos(a)*r,Math.sin(a)*r+60,pick(['✦','●','▮','★']),pick(colors),1400)}},k*450)}
+new MutationObserver(()=>{const w=out.textContent.startsWith('🎉');out.classList.toggle('win',w);if(w){firework();navigator.vibrate&&navigator.vibrate([80,50,160])}}).observe(out,{childList:true});
+let ac,music=true,timer,step=0;
+try{music=localStorage.getItem('music')!=='0'}catch(e){}
+const mb=document.createElement('button');
+mb.style.cssText='position:fixed;right:10px;top:10px;z-index:10;width:44px;height:44px;border-radius:50%;border:2px solid #ffc94d;background:#7a0a18;font-size:20px';
+mb.setAttribute('aria-label','Bật tắt âm thanh');document.body.append(mb);
+const icon2=()=>mb.textContent=music?'🔊':'🔇';icon2();
+function tone(freq,delay,dur,vol,type){if(!ac||!music)return;const t=ac.currentTime+delay,o=ac.createOscillator(),v=ac.createGain();o.type=type||'triangle';o.frequency.value=freq;
+v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+dur)}
+const tune=[523,659,784,659,880,784,659,587,523,659,784,1047,880,784,587,659];
+function start(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A()}ac.resume();
+if(!timer)timer=setInterval(()=>{if(document.hidden||busy)return;tone(tune[step%16],0,.28,.05);if(step%4===0)tone(tune[step%16]/4,0,.6,.07,'sine');step++},300)}
+document.addEventListener('click',e=>{if(e.target!==mb)start()},true);
+mb.onclick=()=>{music=!music;icon2();try{localStorage.setItem('music',music?'1':'0')}catch(e){}if(music)start()};
+function ticks(){let last=-1;const t0=performance.now();(function loop(){
+const m=getComputedStyle(c).transform;if(m!=='none'){const v=m.slice(7,-1).split(',');const deg=(Math.atan2(v[1],v[0])*180/Math.PI+360)%360;const k=Math.floor(deg/(360/Math.max(items().length,2)));if(k!==last){tone(1300,0,.04,.15,'square');last=k}}
+if(performance.now()-t0<5000)requestAnimationFrame(loop)})()}
+btn.addEventListener('click',()=>{if(busy)ticks()});
+function cheer(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,i===5?1:.2,.2));[523,659,784].forEach(f=>tone(f,.85,1.2,.1,'sawtooth'))}
+new MutationObserver(()=>{if(out.textContent.startsWith('🎉'))cheer()}).observe(out,{childList:true});
 </script>
 </body>
 </html>
