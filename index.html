@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vòng quay may mắn</title>
+<title>Vòng quay nhân phẩm</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:#ffe9bd;font:16px/1.5 system-ui,sans-serif;background:radial-gradient(circle at 50% 35%,#a81c2c,#4a0716 55%,#220410) #220410;overflow-x:hidden}
@@ -49,13 +49,17 @@ body:before{content:"";position:fixed;left:50%;top:35%;width:220vmax;height:220v
 #result.win{animation:pop .7s;font-size:28px;text-shadow:0 0 14px #ffb300}
 @keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){body:before,.rim,.rim i,.gift,.crown,.star,#spin,#spin:after{animation:none!important}}
+h1{font-size:clamp(19px,5.9vw,25px)}
+#spin{width:88%;font-size:clamp(18px,5.6vw,23px)}
+#result{white-space:pre-line}
+#more{display:block;margin:10px auto 0;padding:8px 18px;border:2px solid #ffc94d;border-radius:20px;background:#8d0d1d;color:#ffe9bd;font:700 16px system-ui,sans-serif}
 </style>
 </head>
 <body>
 <main>
 <div class="crown">👑</div>
-<h1>Vòng quay may mắn</h1>
-<div class="ribbon">Quay ngay – Nhận quà liền tay!</div>
+<h1><span style="color:#fff">🎰</span> VÒNG QUAY NHÂN PHẨM</h1>
+<div class="ribbon">Quay là dính, trúng là dzô!</div>
 <div class="gift" style="left:-12px">🎁</div><div class="gift" style="right:-12px">🎁</div>
 <div class="stage">
 <div class="rim" id="rim"></div>
@@ -63,12 +67,13 @@ body:before{content:"";position:fixed;left:50%;top:35%;width:220vmax;height:220v
 <div class="pin"></div><div class="hub">🎁</div>
 </div>
 <div class="base"></div>
-<button id="spin">▶ Quay</button>
+<button id="spin">🔥 QUAY ĐI, ĐỪNG RÉN!</button>
 <div id="result" aria-live="polite"></div>
-<button id="remove" hidden>Xóa phần thưởng này</button>
+<button id="remove" hidden>🗑️ Xóa nghiệp này</button>
 <div class="panel">
-<label for="list">✨🎁 Phần thưởng <small>(mỗi dòng một phần thưởng)</small></label>
+<label for="list">🎁 KHO TÀNG NGHIỆP QUẬT <small>(mỗi dòng một phần thưởng)</small></label>
 <div class="rows"><div id="icons"></div><textarea id="list" wrap="off"></textarea></div>
+<button id="more">➕ Thêm chút drama</button>
 </div>
 </main>
 <script>
@@ -105,15 +110,16 @@ function draw(){
 function rand(){const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]/4294967296}
 btn.onclick=()=>{
   const a=items(),n=a.length;if(n<2||busy)return;
-  busy=true;btn.disabled=list.disabled=true;rm.hidden=true;out.textContent='Đang quay…';
+  busy=true;btn.disabled=list.disabled=true;rm.hidden=true;out.textContent='';btn.textContent='⏳ Vũ trụ đang phán xét...';
   scrollTo({top:0,behavior:'smooth'});
   won=Math.floor(rand()*n);
   const target=360-(won+.15+.7*rand())*360/n;
   rot+=2160+((target-rot%360)+360)%360;
   c.style.transform='rotate('+rot+'deg)';
-  setTimeout(()=>{busy=false;btn.disabled=list.disabled=false;out.textContent='🎉 '+a[won];rm.hidden=false},5100);
+  setTimeout(()=>{busy=false;btn.disabled=list.disabled=false;out.textContent='💥 SỐ PHẬN ĐÃ AN BÀI!\n'+a[won];btn.textContent='🎲 CHƠI TIẾP, SỢ GÌ!';rm.hidden=false},5100);
 };
-function changed(){try{localStorage.setItem('prizes',list.value)}catch(e){}rm.hidden=true;out.textContent='';draw()}
+function changed(){try{localStorage.setItem('prizes',list.value)}catch(e){}rm.hidden=true;out.textContent='';btn.textContent='🔥 QUAY ĐI, ĐỪNG RÉN!';draw()}
+$('more').onclick=()=>{if(busy)return;const v=list.value.replace(/\n+$/,''),t='Drama mới';list.value=(v?v+'\n':'')+t;changed();list.focus();list.setSelectionRange(list.value.length-t.length,list.value.length)};
 list.oninput=changed;
 rm.onclick=()=>{const a=items();a.splice(won,1);list.value=a.join('\n');changed()};
 draw();
@@ -127,7 +133,7 @@ const pick=a=>a[Math.random()*a.length|0];
 if(!calm)setInterval(()=>{if(!document.hidden)fly(Math.random()*(innerWidth-30),-20,Math.random()*60-30,innerHeight*.9,pick(['▮','●','✦','🪙']),pick(colors),4000)},350);
 function firework(){if(calm)return;for(let k=0;k<3;k++)setTimeout(()=>{const x=innerWidth*(.2+Math.random()*.6),y=innerHeight*(.2+Math.random()*.4);
 for(let i=0;i<36;i++){const a=Math.random()*7,r=50+Math.random()*130;fly(x,y,Math.cos(a)*r,Math.sin(a)*r+60,pick(['✦','●','▮','★']),pick(colors),1400)}},k*450)}
-new MutationObserver(()=>{const w=out.textContent.startsWith('🎉');out.classList.toggle('win',w);if(w){firework();navigator.vibrate&&navigator.vibrate([80,50,160])}}).observe(out,{childList:true});
+new MutationObserver(()=>{const w=out.textContent.startsWith('💥');out.classList.toggle('win',w);if(w){firework();navigator.vibrate&&navigator.vibrate([80,50,160])}}).observe(out,{childList:true});
 let ac,music=true,timer,step=0;
 try{music=localStorage.getItem('music')!=='0'}catch(e){}
 const mb=document.createElement('button');
@@ -149,7 +155,7 @@ const m=getComputedStyle(c).transform;if(m!=='none'){const v=m.slice(7,-1).split
 if(performance.now()-t0<5000)requestAnimationFrame(loop)})()}
 btn.addEventListener('click',()=>{if(busy)ticks()});
 function cheer(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.14,i===5?1:.2,.2));[523,659,784].forEach(f=>tone(f,.85,1.2,.1,'sawtooth'))}
-new MutationObserver(()=>{if(out.textContent.startsWith('🎉'))cheer()}).observe(out,{childList:true});
+new MutationObserver(()=>{if(out.textContent.startsWith('💥'))cheer()}).observe(out,{childList:true});
 </script>
 </body>
 </html>
