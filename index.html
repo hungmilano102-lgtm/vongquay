@@ -137,10 +137,13 @@ const icon2=()=>mb.textContent=music?'🔊':'🔇';icon2();
 function tone(freq,delay,dur,vol,type){if(!ac||!music)return;const t=ac.currentTime+delay,o=ac.createOscillator(),v=ac.createGain();o.type=type||'triangle';o.frequency.value=freq;
 v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+dur)}
 const tune=[523,659,784,659,880,784,659,587,523,659,784,1047,880,784,587,659];
-function start(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A()}ac.resume();
-if(!timer)timer=setInterval(()=>{if(document.hidden||busy)return;tone(tune[step%16],0,.28,.05);if(step%4===0)tone(tune[step%16]/4,0,.6,.07,'sine');step++},300)}
+const song=new Audio('xoso.m4a');song.loop=true;song.volume=.5;let hasSong=true;
+song.onerror=()=>hasSong=false;
+function start(){if(music&&hasSong)song.play().catch(()=>{});if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A()}ac.resume();
+if(!timer)timer=setInterval(()=>{if(document.hidden||busy||(hasSong&&!song.paused))return;tone(tune[step%16],0,.28,.05);if(step%4===0)tone(tune[step%16]/4,0,.6,.07,'sine');step++},300)}
 document.addEventListener('click',e=>{if(e.target!==mb)start()},true);
-mb.onclick=()=>{music=!music;icon2();try{localStorage.setItem('music',music?'1':'0')}catch(e){}if(music)start()};
+mb.onclick=()=>{music=!music;icon2();try{localStorage.setItem('music',music?'1':'0')}catch(e){}if(music)start();else song.pause()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)song.pause();else if(music&&ac&&hasSong)song.play().catch(()=>{})});
 function ticks(){let last=-1;const t0=performance.now();(function loop(){
 const m=getComputedStyle(c).transform;if(m!=='none'){const v=m.slice(7,-1).split(',');const deg=(Math.atan2(v[1],v[0])*180/Math.PI+360)%360;const k=Math.floor(deg/(360/Math.max(items().length,2)));if(k!==last){tone(1300,0,.04,.15,'square');last=k}}
 if(performance.now()-t0<5000)requestAnimationFrame(loop)})()}
